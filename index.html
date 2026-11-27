@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maurício Cepinho - Portfólio</title>
+    <title data-en="Maurício Cepinho - Portfolio">Maurício Cepinho - Portfólio</title>
     <style>
         /* Estilos gerais */
         body {
@@ -15,6 +15,57 @@
             display: flex;
             flex-direction: column; /* Organiza os itens em coluna */
             align-items: center;
+        }
+
+        .site-header {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 24px;
+        }
+
+        .language-switcher {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .language-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: white;
+            color: #333;
+            font: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .language-button:hover {
+            border-color: #075bad;
+        }
+
+        .language-button[aria-pressed="true"] {
+            background-color: #075bad;
+            border-color: #075bad;
+            color: white;
+        }
+
+        .language-button:focus-visible {
+            outline: 3px solid #075bad;
+            outline-offset: 3px;
+        }
+
+        .flag-icon {
+            width: 28px;
+            height: 20px;
+            flex-shrink: 0;
+            border-radius: 3px;
         }
 
         /* O cartão principal de perfil */
@@ -157,11 +208,45 @@
 </head>
 <body>
 
+    <header class="site-header">
+        <div class="language-switcher" role="group" aria-label="Idioma do site" data-en-aria-label="Site language">
+            <button type="button" class="language-button" data-language="pt-BR" aria-pressed="true" title="Mudar para português" data-en-title="Switch to Portuguese">
+                <svg class="flag-icon" viewBox="0 0 28 20" aria-hidden="true" focusable="false">
+                    <rect width="28" height="20" fill="#009739" />
+                    <path d="M14 2 26 10 14 18 2 10Z" fill="#ffdf00" />
+                    <circle cx="14" cy="10" r="4.5" fill="#012169" />
+                    <path d="M9.8 8.5Q14 7.9 18.2 11.3" fill="none" stroke="white" stroke-width="0.8" />
+                    <g fill="white">
+                        <circle cx="12" cy="11" r="0.3" />
+                        <circle cx="14" cy="12.5" r="0.3" />
+                        <circle cx="16" cy="12" r="0.3" />
+                    </g>
+                </svg>
+                <span lang="pt-BR">Português</span>
+            </button>
+            <button type="button" class="language-button" data-language="en-US" aria-pressed="false" title="Mudar para inglês" data-en-title="Switch to English">
+                <svg class="flag-icon" viewBox="0 0 28 20" aria-hidden="true" focusable="false">
+                    <rect width="28" height="20" fill="white" />
+                    <path d="M0 .769H28M0 3.846H28M0 6.923H28M0 10H28M0 13.077H28M0 16.154H28M0 19.231H28" fill="none" stroke="#b22234" stroke-width="1.538" />
+                    <rect width="12" height="10.77" fill="#3c3b6e" />
+                    <defs>
+                        <pattern id="us-stars" width="2.4" height="2.154" patternUnits="userSpaceOnUse">
+                            <circle cx="0.6" cy="0.54" r="0.3" fill="white" />
+                            <circle cx="1.8" cy="1.61" r="0.3" fill="white" />
+                        </pattern>
+                    </defs>
+                    <rect width="12" height="10.77" fill="url(#us-stars)" />
+                </svg>
+                <span lang="en-US">English</span>
+            </button>
+        </div>
+    </header>
+
     <div class="card-profile">
-        <img src="foto.png" alt="Foto de Perfil" class="profile-pic">
+        <img src="foto.png" alt="Foto de Perfil" data-en-alt="Profile photo" class="profile-pic">
         <h1>Maurício Oliveira Medeiros Cepinho</h1>
-        <p class="title">Estudante Desenvolvimento de Software Multiplataforma</p>
-        <p>
+        <p class="title" data-en="Multiplatform Software Development Student">Estudante Desenvolvimento de Software Multiplataforma</p>
+        <p data-en="Hello! I'm a developer passionate about technology and creating solutions that improve people's lives. I have experience with HTML, CSS, JavaScript, and React.">
             Olá! Sou um desenvolvedor apaixonado por tecnologia e por criar soluções
             que melhoram a vida das pessoas. Tenho experiência com HTML, CSS, JavaScript e React.
         </p>
@@ -173,15 +258,15 @@
     </div>
 
     <section class="projects-section">
-        <h2>Projetos Acadêmicos</h2>
+        <h2 data-en="Academic Projects">Projetos Acadêmicos</h2>
 
         <div class="projects-grid">
 
             <a href="https://github.com/maucepinho/golden-hive" target="_blank" rel="noopener noreferrer" class="project-card">
-                <img src="projeto-golden.png" alt="Banner do projeto Golden Hive Solutions">
+                <img src="projeto-golden.png" alt="Banner do projeto Golden Hive Solutions" data-en-alt="Golden Hive Solutions project banner">
                 <div class="project-info">
-                    <h3>1º Semestre — Golden Hive Solutions</h3>
-                    <p>Sistema web didático para apresentar a metodologia ágil Scrum.</p>
+                    <h3 data-en="1st Semester — Golden Hive Solutions">1º Semestre — Golden Hive Solutions</h3>
+                    <p data-en="Educational website introducing the Scrum agile framework.">Sistema web didático para apresentar a metodologia ágil Scrum.</p>
                     <div class="project-tags">
                         <span class="tag">Javascript</span>
                         <span class="tag">HTML5</span>
@@ -192,10 +277,10 @@
             </a>
 
             <a href="https://gitlab.com/abp2-crewtech/crewtech" target="_blank" rel="noopener noreferrer" class="project-card">
-                <img src="projeto-nutrime.png" alt="Banner do projeto NutriMe">
+                <img src="projeto-nutrime.png" alt="Banner do projeto NutriMe" data-en-alt="NutriMe project banner">
                 <div class="project-info">
-                    <h3>2º Semestre — NutriMe</h3>
-                    <p>Gerenciamento de alimentação e nutrição, permite que os usuários registrem refeições, monitorem metas nutricionais e tenham acompanhamento nutricional.</p>
+                    <h3 data-en="2nd Semester — NutriMe">2º Semestre — NutriMe</h3>
+                    <p data-en="Food and nutrition management platform that lets users log meals, track nutrition goals, and receive nutritional guidance.">Gerenciamento de alimentação e nutrição, permite que os usuários registrem refeições, monitorem metas nutricionais e tenham acompanhamento nutricional.</p>
                     <div class="project-tags">
                         <span class="tag">React</span>
                         <span class="tag">Typescript</span>
@@ -208,10 +293,10 @@
             </a>
 
             <a href="https://github.com/storm-access-abp/qli-mate" target="_blank" rel="noopener noreferrer" class="project-card">
-                <img src="projeto-qclimate.png" alt="Banner do projeto Qli-mate">
+                <img src="projeto-qclimate.png" alt="Banner do projeto Qli-mate" data-en-alt="Qli-mate project banner">
                 <div class="project-info">
-                    <h3>3º Semestre — Qli-mate</h3>
-                    <p>Plataforma para monitoramento climático e prevenção de riscos associados a eventos de vento extremo.</p>
+                    <h3 data-en="3rd Semester — Qli-mate">3º Semestre — Qli-mate</h3>
+                    <p data-en="Platform for weather monitoring and preventing risks related to extreme wind events.">Plataforma para monitoramento climático e prevenção de riscos associados a eventos de vento extremo.</p>
                     <div class="project-tags">
                         <span class="tag">NextJS</span>
                         <span class="tag">TailwindCSS</span>
@@ -224,10 +309,10 @@
             </a>
 
             <a href="https://github.com/Steel-Hard/OnAlertas" target="_blank" rel="noopener noreferrer" class="project-card">
-                <img src="projeto-onalertas.jpg" alt="Símbolo de alerta do projeto OnAlertas" class="project-image">
+                <img src="projeto-onalertas.jpg" alt="Símbolo de alerta do projeto OnAlertas" data-en-alt="OnAlertas warning symbol" class="project-image">
                 <div class="project-info">
-                    <h3>4º Semestre — OnAlertas</h3>
-                    <p>Sistema web para gerenciar alertas urbanos, acompanhar ocorrências e visualizar indicadores em um dashboard.</p>
+                    <h3 data-en="4th Semester — OnAlertas">4º Semestre — OnAlertas</h3>
+                    <p data-en="Web application for managing urban alerts, tracking incidents, and viewing key metrics on a dashboard.">Sistema web para gerenciar alertas urbanos, acompanhar ocorrências e visualizar indicadores em um dashboard.</p>
                     <div class="project-tags">
                         <span class="tag">React</span>
                         <span class="tag">TypeScript</span>
@@ -242,10 +327,10 @@
             </a>
 
             <a href="https://github.com/Steel-Hard/Kicker_IQ" target="_blank" rel="noopener noreferrer" class="project-card">
-                <img src="projeto-kicker-iq.jpg" alt="Banner Kicker IQ App" class="project-image">
+                <img src="projeto-kicker-iq.jpg" alt="Banner Kicker IQ App" data-en-alt="Kicker IQ App banner" class="project-image">
                 <div class="project-info">
-                    <h3>5º Semestre — Kicker_IQ</h3>
-                    <p>Sistema inteligente para analisar o desempenho físico de atletas de futebol e apoiar decisões da comissão técnica.</p>
+                    <h3 data-en="5th Semester — Kicker_IQ">5º Semestre — Kicker_IQ</h3>
+                    <p data-en="Intelligent system for analyzing soccer players' physical performance and supporting coaching staff decisions.">Sistema inteligente para analisar o desempenho físico de atletas de futebol e apoiar decisões da comissão técnica.</p>
                     <div class="project-tags">
                         <span class="tag">Next.js</span>
                         <span class="tag">TypeScript</span>
@@ -263,10 +348,10 @@
             </a>
 
             <a href="https://github.com/Steel-Hard/ProconChat_Jacarei" target="_blank" rel="noopener noreferrer" class="project-card">
-                <img src="projeto-proconchat-jacarei.jpg" alt="Logotipo PROCON SP Jacareí" class="project-image">
+                <img src="projeto-proconchat-jacarei.jpg" alt="Logotipo PROCON SP Jacareí" data-en-alt="PROCON SP Jacareí logo" class="project-image">
                 <div class="project-info">
-                    <h3>6º Semestre — ProconChat_Jacarei</h3>
-                    <p>Chatbot via WhatsApp para orientar consumidores e agendar atendimentos presenciais no PROCON de Jacareí.</p>
+                    <h3 data-en="6th Semester — ProconChat_Jacarei">6º Semestre — ProconChat_Jacarei</h3>
+                    <p data-en="WhatsApp chatbot that provides consumer guidance and schedules in-person appointments at PROCON in Jacareí.">Chatbot via WhatsApp para orientar consumidores e agendar atendimentos presenciais no PROCON de Jacareí.</p>
                     <div class="project-tags">
                         <span class="tag">React</span>
                         <span class="tag">TypeScript</span>
@@ -283,5 +368,44 @@
         </div>
     </section>
 
+    <script>
+        const languageButtons = document.querySelectorAll('[data-language]');
+        const translatedText = Array.from(document.querySelectorAll('[data-en]'), element => ({
+            element,
+            portuguese: element.textContent,
+            english: element.getAttribute('data-en')
+        }));
+        const translatedAttributes = ['alt', 'title', 'aria-label'].flatMap(attribute =>
+            Array.from(document.querySelectorAll('[data-en-' + attribute + ']'), element => ({
+                element,
+                attribute,
+                portuguese: element.getAttribute(attribute),
+                english: element.getAttribute('data-en-' + attribute)
+            }))
+        );
+
+        function setLanguage(language) {
+            if (language !== 'pt-BR' && language !== 'en-US') return;
+
+            const isEnglish = language === 'en-US';
+            document.documentElement.lang = language;
+
+            translatedText.forEach(({ element, portuguese, english }) => {
+                element.textContent = isEnglish ? english : portuguese;
+            });
+            translatedAttributes.forEach(({ element, attribute, portuguese, english }) => {
+                element.setAttribute(attribute, isEnglish ? english : portuguese);
+            });
+            languageButtons.forEach(button => {
+                button.setAttribute('aria-pressed', String(button.getAttribute('data-language') === language));
+            });
+        }
+
+        languageButtons.forEach(button => {
+            button.addEventListener('click', () => setLanguage(button.getAttribute('data-language')));
+        });
+
+        setLanguage('pt-BR');
+    </script>
 </body>
 </html>
